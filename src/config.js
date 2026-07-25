@@ -18,20 +18,27 @@ export const CONFIG = {
   // planet unmistakable, so a world is a sizeable fraction of the shadow.
   planets: {
     count: 5,
-    sizeMin: 0.70,      // radius, rs units (shadow is ~2.6 rs across the b-plane)
-    sizeMax: 1.30,
+    sizeMin: 1.05,      // radius, rs units (shadow is ~2.6 rs across the b-plane,
+    sizeMax: 1.95,      // so the big worlds are comparable to the shadow itself)
     startRadius: 3.5,   // innermost world at t=0 — the scene opens mid-disaster
-    outerRadius: 14.0,  // where fresh worlds fall in from — kept inside the
+    outerRadius: 15.0,  // where fresh worlds fall in from — kept inside the
                         // camera's orbit so a world never swings past the lens
                         // as an unreadable wall of pixels
     horizonRadius: 1.0,
-    tidalRadius: 4.0,   // Roche radius coefficient; scaled by each world's size
-    tidalStretch: 5.5,  // elongation along the stream at full disruption
+    tidalRadius: 3.2,   // Roche radius coefficient; scaled by each world's size,
+                        // so the big gas giants come apart much further out
+    fullDisruptRadius: 2.9, // fully drawn out by here — just outside the 2.6 rs
+                        // shadow, so the spaghettification happens in plain view
+                        // rather than behind the silhouette
+    tidalArc: 2.1,      // half-length of the strand at full disruption, in
+                        // RADIANS of orbit — 2.1 wraps it most of the way round
+                        // the hole. See the spaghettification note in planets.js
+    tidalPinch: 0.62,   // how much the cross-section collapses as it draws out
     maxInclination: 0.75, // radians — the system arrives tilted to the disk
-    decayRate: 0.45,    // inspiral speed at the reference radius (rs/s)
+    decayRate: 1.10,    // inspiral speed at the reference radius (rs/s)
     decayScale: 8.0,    // reference radius for the decay law
     decayExponent: 0.9, // dr/dt = -rate·(scale/r)^exponent
-    maxInspiral: 0.20,  // ceiling on |dr/dt| — see the note in orbits.js
+    maxInspiral: 0.42,  // ceiling on |dr/dt| — see the note in orbits.js
     angularRate: 2.1,   // ω = rate·r^-1.5 — matches the disk's rotation law
     respawnFade: 1.1,   // seconds to fade a swallowed world before re-seeding
     ringedIndex: 1,     // which world carries a ring system
@@ -40,8 +47,8 @@ export const CONFIG = {
   // ── Tidal debris streams ───────────────────────────────────────────────
   debris: {
     countPerPlanet: 8000,
-    spread: 0.38,       // radial half-width of the arms, as a fraction of r
-    shear: 2.4,         // angular lead/lag of the arms (radians at full spread)
+    spread: 0.44,       // radial half-width of the arms, as a fraction of r
+    shear: 3.2,         // angular lead/lag of the arms (radians at full spread)
     baseSize: 2.4,      // px at reference distance
   },
 
@@ -80,7 +87,7 @@ export const CONFIG = {
   // ── Cinematic camera ───────────────────────────────────────────────────
   camera: {
     speed: 0.055,       // orbital angular velocity (rad/s)
-    radius: 20.0,       // mean orbit distance (rs units) — pulled back from the
+    radius: 24.0,       // mean orbit distance (rs units) — pulled back from the
                         // original framing so the whole doomed system is in shot,
                         // and outside the planets' own orbits
     maxDistance: 70,    // zoom-out limit: far enough to see the whole system

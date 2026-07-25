@@ -113,9 +113,18 @@ export function createSystem() {
       // ── tidal disruption ramp ───────────────────────────────────────────
       // Bigger, puffier worlds are torn apart further out: the Roche radius
       // scales with the body's own size.
+      //
+      // The ramp finishes at `fullDisruptRadius`, not at the horizon. That is
+      // the difference between a simulation you can see and one you can't: the
+      // apparent shadow is 2.6 rs across, so a world that only reaches full
+      // extension at r ≈ 1 does all of its spaghettification *behind* the
+      // silhouette. Completing it just outside the shadow means the strand is
+      // fully drawn out, wrapped around the hole, and in plain view before it
+      // starts disappearing over the edge.
       const roche = P.tidalRadius * (0.75 + p.size);
-      p.disruption = Math.min(1, Math.max(0, (roche - p.radius) / (roche - P.horizonRadius)));
-      p.disruption *= p.disruption; // ease-in: nothing happens, then everything
+      const t = (roche - p.radius) / Math.max(roche - P.fullDisruptRadius, 0.1);
+      const d = Math.min(1, Math.max(0, t));
+      p.disruption = d * d * (3 - 2 * d);   // smooth onset and a soft landing
 
       // Orbital plane is dragged toward the disk as the world comes apart.
       p.inclination *= 1 - Math.min(1, dt * 0.9 * p.disruption);
