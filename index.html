@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Black Hole &amp; Planets — Tidal Disruption Simulation</title>
+  <meta name="description" content="A planetary system falling into a black hole: relativistic lensing, Roche-limit tidal disruption, and two-armed debris streams. Three.js, no build step." />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #000; overscroll-behavior: none; }
+    canvas { display: block; }
+    body {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      color: rgba(255, 255, 255, 0.4);
+    }
+    #title {
+      position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
+      font-weight: 200; font-size: 13px; letter-spacing: 0.55em; text-indent: 0.55em;
+      color: rgba(255, 255, 255, 0.38); text-transform: uppercase;
+      text-align: center; pointer-events: none; user-select: none;
+      opacity: 0; animation: fadeIn 4s ease 1.5s forwards;
+    }
+    @keyframes fadeIn { to { opacity: 1; } }
+    #sound {
+      position: fixed; top: 18px; right: 20px; z-index: 10;
+      background: none; border: none; cursor: pointer;
+      font-size: 17px; line-height: 1; padding: 6px;
+      opacity: 0.32; transition: opacity 0.3s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #sound:hover { opacity: 0.75; }
+
+    /* live status of every world still in the system */
+    #panel {
+      position: fixed; top: 18px; left: 20px; z-index: 10;
+      pointer-events: none; user-select: none;
+      opacity: 0; animation: fadeIn 3s ease 2.5s forwards;
+    }
+    #panel h1 {
+      font-size: 9px; font-weight: 400; letter-spacing: 0.32em;
+      text-transform: uppercase; color: rgba(255, 255, 255, 0.3);
+      margin-bottom: 9px;
+    }
+    #readout {
+      font-size: 10px; letter-spacing: 0.09em; line-height: 1.85;
+      font-variant-numeric: tabular-nums;
+    }
+    #readout .row { display: flex; gap: 10px; }
+    #readout .nm { width: 92px; color: rgba(255, 255, 255, 0.5); text-transform: uppercase; }
+    #readout .ds { width: 52px; text-align: right; color: rgba(255, 255, 255, 0.42); }
+    #readout .st { text-transform: uppercase; letter-spacing: 0.16em; }
+    #readout .st-ok   { color: rgba(150, 190, 255, 0.5); }
+    #readout .st-warn { color: rgba(255, 190, 110, 0.68); }
+    #readout .st-crit { color: rgba(255, 120, 70, 0.92); }
+    #readout .st-gone { color: rgba(255, 255, 255, 0.2); }
+
+    @media (max-width: 560px) {
+      #panel { top: 14px; left: 14px; }
+      #readout .nm { width: 78px; }
+      #title { font-size: 11px; bottom: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <button id="sound" title="mute">🔊</button>
+
+  <div id="panel">
+    <h1>System ingestion</h1>
+    <div id="readout"></div>
+  </div>
+
+  <div id="title">Gargantua<br /><span style="font-size:10px; letter-spacing:0.3em; opacity:0.7;">drag to orbit &nbsp;·&nbsp; pinch or scroll to zoom</span></div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
